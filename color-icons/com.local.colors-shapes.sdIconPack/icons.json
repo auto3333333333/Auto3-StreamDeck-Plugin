@@ -1,0 +1,98 @@
+[
+  {
+    "path": "black.png",
+    "name": "black",
+    "tags": [
+      "black",
+      "黒"
+    ]
+  },
+  {
+    "path": "white.png",
+    "name": "white",
+    "tags": [
+      "white",
+      "白"
+    ]
+  },
+  {
+    "path": "red.png",
+    "name": "red",
+    "tags": [
+      "red",
+      "赤"
+    ]
+  },
+  {
+    "path": "orange.png",
+    "name": "orange",
+    "tags": [
+      "orange",
+      "オレンジ"
+    ]
+  },
+  {
+    "path": "green.png",
+    "name": "green",
+    "tags": [
+      "green",
+      "緑"
+    ]
+  },
+  {
+    "path": "purple.png",
+    "name": "purple",
+    "tags": [
+      "purple",
+      "紫"
+    ]
+  },
+  {
+    "path": "yellow.png",
+    "name": "yellow",
+    "tags": [
+      "yellow",
+      "黄"
+    ]
+  },
+  {
+    "path": "blue.png",
+    "name": "blue",
+    "tags": [
+      "blue",
+      "青"
+    ]
+  },
+  {
+    "path": "square.png",
+    "name": "square",
+    "tags": [
+      "square",
+      "正方形"
+    ]
+  },
+  {
+    "path": "triangle.png",
+    "name": "triangle",
+    "tags": [
+      "triangle",
+      "三角形"
+    ]
+  },
+  {
+    "path": "rectangle.png",
+    "name": "rectangle",
+    "tags": [
+      "rectangle",
+      "長方形"
+    ]
+  },
+  {
+    "path": "circle.png",
+    "name": "circle",
+    "tags": [
+      "circle",
+      "円"
+    ]
+  }
+]

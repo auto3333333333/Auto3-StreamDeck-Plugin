@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+body{font:13px "Segoe UI",sans-serif;background:#2d2d2d;color:#d8d8d8;margin:0;padding:10px}
+.row{display:flex;align-items:center;margin:8px 0}.row label{width:100px}
+input,select{flex:1;background:#3c3c3c;color:#fff;border:1px solid #555;border-radius:3px;padding:4px}
+.hint{color:#999;font-size:11px;margin:6px 0}
+</style></head><body>
+<div class="row"><label>メーカー</label><select id="vendor"><option value="auto">自動検出</option><option value="logitech">Logicool / Logitech</option><option value="razer">Razer</option></select></div>
+<div class="hint">マウスの現在のDPIを3秒ごとに取得して表示します。キーを押すと再検出します。</div>
+<script>
+let ws, uuid, settings = {};
+function vis(){const m=(document.getElementById("mode")||{}).value;
+ document.querySelectorAll("[data-for]").forEach(e=>e.style.display=e.dataset.for.split(" ").includes(m)?"flex":"none");}
+function save(){["vendor"].forEach(i=>settings[i]=document.getElementById(i).value);
+ ws.send(JSON.stringify({event:"setSettings",context:uuid,payload:settings}));vis();}
+function connectElgatoStreamDeckSocket(port,u,reg){uuid=u;ws=new WebSocket("ws://127.0.0.1:"+port);
+ ws.onopen=()=>{ws.send(JSON.stringify({event:reg,uuid:u}));ws.send(JSON.stringify({event:"getSettings",context:u}));};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.event==="didReceiveSettings"){settings=m.payload.settings||{};
+  ["vendor"].forEach(i=>{if(settings[i]!==undefined)document.getElementById(i).value=settings[i];});vis();}};
+ ["vendor"].forEach(i=>document.getElementById(i).addEventListener("change",save));vis();}
+</script></body></html>

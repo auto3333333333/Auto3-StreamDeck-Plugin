@@ -1,0 +1,106 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Auto3 Mouse DPI",
+	"Author": "Auto3",
+	"Category": "Auto3 Mouse DPI",
+	"Description": "Logitech/RazerマウスのDPI変更と現在DPI表示、およびWindowsマウス感度の変更をStream Deckから行います。",
+	"Version": "1.0.2.0",
+	"UUID": "jp.auto3.mousedpi",
+	"Icon": "imgs/plugin-icon",
+	"CodePath": "bin/plugin.js",
+	"SDKVersion": 3,
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Actions": [
+		{
+			"Name": "DPI 変更(+/-)",
+			"UUID": "jp.auto3.mousedpi.dpi",
+			"Icon": "imgs/action-icon",
+			"Tooltip": "マウス本体のDPIを増減/指定/切替(Logitech・Razer)",
+			"PropertyInspectorPath": "ui/dpi.html",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"States": [
+				{
+					"Image": "imgs/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 18
+				}
+			],
+			"Encoder": {
+				"layout": "$B1",
+				"Icon": "imgs/action-icon",
+				"TriggerDescription": {
+					"Rotate": "DPIを変更",
+					"Push": "指定DPIに戻す"
+				}
+			}
+		},
+		{
+			"Name": "現在のDPI表示",
+			"UUID": "jp.auto3.mousedpi.show",
+			"Icon": "imgs/action-icon",
+			"Tooltip": "マウスの現在のDPIを表示(押すと再取得)",
+			"PropertyInspectorPath": "ui/show.html",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"States": [
+				{
+					"Image": "imgs/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 16
+				}
+			],
+			"Encoder": {
+				"layout": "$B1",
+				"Icon": "imgs/action-icon",
+				"TriggerDescription": {
+					"Push": "再取得",
+					"Touch": "再取得"
+				}
+			}
+		},
+		{
+			"Name": "Windows マウス感度(ポインター速度)",
+			"UUID": "jp.auto3.mousedpi.speed",
+			"Icon": "imgs/action-icon",
+			"Tooltip": "マウス感度を上げる/下げる/指定値にする/プリセット切替",
+			"PropertyInspectorPath": "ui/speed.html",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"States": [
+				{
+					"Image": "imgs/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 18
+				}
+			],
+			"Encoder": {
+				"layout": "$B1",
+				"Icon": "imgs/action-icon",
+				"TriggerDescription": {
+					"Rotate": "感度を変更",
+					"Push": "既定値に戻す",
+					"Touch": "既定値に戻す"
+				}
+			}
+		}
+	],
+	"CategoryIcon": "imgs/category-icon"
+}

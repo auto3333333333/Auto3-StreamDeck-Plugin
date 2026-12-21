@@ -1,0 +1,26 @@
+{
+  "SDKVersion": 2,
+  "Name": "Bluetooth Battery",
+  "Version": "1.1.0.0",
+  "Author": "Auto3",
+  "Description": "Bluetooth機器やLogicool・Razer・SteelSeries製品のバッテリー残量をキーに表示します。",
+  "Icon": "imgs/plugin-icon",
+  "Category": "Bluetooth Battery",
+  "CategoryIcon": "imgs/action-icon",
+  "CodePath": "plugin.js",
+  "Nodejs": { "Version": "20", "Debug": "disabled" },
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Software": { "MinimumVersion": "6.4" },
+  "UUID": "com.user.btbattery",
+  "Actions": [
+    {
+      "Name": "バッテリー残量",
+      "UUID": "com.user.btbattery.battery",
+      "Icon": "imgs/action-icon",
+      "Tooltip": "Bluetooth機器のバッテリー残量を表示",
+      "PropertyInspectorPath": "pi.html",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/key", "ShowTitle": false }]
+    }
+  ]
+}

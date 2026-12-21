@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>設定</title>
+<style>
+  body { background:#2d2d2d; color:#d8d8d8; font-family:Segoe UI,Meiryo,sans-serif; font-size:13px; margin:0; padding:12px; }
+  label { display:block; margin:10px 0 4px; }
+  select,input,button { width:100%; box-sizing:border-box; background:#3d3d3d; color:#fff; border:1px solid #555; border-radius:3px; padding:6px; font-size:13px; }
+  button { margin-top:8px; cursor:pointer; }
+  .note { color:#999; font-size:11px; margin-top:6px; }
+</style></head>
+<body>
+  <label for="device">表示する機器</label>
+  <select id="device"><option value="">（最初に見つかった機器）</option></select>
+  <button id="refresh">機器リストを更新</button>
+  <label for="low">警告する残量（%以下で赤）</label>
+  <input id="low" type="number" min="1" max="99" value="20">
+  <button id="diag">診断情報を表示</button>
+  <textarea id="diagText" readonly rows="8" style="display:none;width:100%;box-sizing:border-box;margin-top:8px;background:#222;color:#ddd;border:1px solid #555;font-size:11px"></textarea>
+  <div class="note">キーを押すと即時更新されます（通常は60秒ごと）。</div>
+<script>
+let ws, ctx, action, settings = {};
+const sel = document.getElementById('device'), low = document.getElementById('low');
+
+function save() {
+  settings = { deviceName: sel.value, lowThreshold: Number(low.value) || 20 };
+  ws.send(JSON.stringify({ event: 'setSettings', context: ctx, payload: settings }));
+}
+function ask(refresh) {
+  ws.send(JSON.stringify({ event: 'sendToPlugin', action: action, context: ctx, payload: { event: 'getDevices', refresh: !!refresh } }));
+}
+function fill(names) {
+  const cur = settings.deviceName || '';
+  sel.innerHTML = '<option value="">（最初に見つかった機器）</option>';
+  const list = names.slice();
+  if (cur && !list.includes(cur)) list.push(cur);
+  list.forEach((n) => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+  sel.value = cur;
+}
+
+window.connectElgatoStreamDeckSocket = function (port, uuid, registerEvent, info, actionInfo) {
+  const ai = JSON.parse(actionInfo);
+  ctx = uuid; action = ai.action; settings = (ai.payload && ai.payload.settings) || {};
+  low.value = settings.lowThreshold || 20;
+  fill([]);
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => { ws.send(JSON.stringify({ event: registerEvent, uuid: uuid })); ask(false); };
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.event === 'sendToPropertyInspector' && m.payload) {
+      if (m.payload.devices) fill(m.payload.devices);
+      if (m.payload.diag) { const t = document.getElementById('diagText'); t.style.display = 'block'; t.value = m.payload.diag; }
+    }
+  };
+};
+sel.addEventListener('change', save);
+low.addEventListener('change', save);
+document.getElementById('diag').addEventListener('click', () => ws.send(JSON.stringify({ event: 'sendToPlugin', action: action, context: ctx, payload: { event: 'getDiag' } })));
+document.getElementById('refresh').addEventListener('click', () => ask(true));
+</script></body></html>
