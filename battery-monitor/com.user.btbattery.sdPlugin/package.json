@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "author": "Auto3",
+  "dependencies": {
+    "node-hid": "3.5.0",
+    "ws": "8.23.4"
+  }
+}

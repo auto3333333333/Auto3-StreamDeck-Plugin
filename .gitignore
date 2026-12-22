@@ -1,3 +1,7 @@
 node_modules/
 logs/
 *.log
+*.streamDeckPlugin
+*.streamDeckIconPack
+.DS_Store
+Thumbs.db

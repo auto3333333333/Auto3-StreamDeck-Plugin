@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "回線モニター",
+  "Author": "Auto3",
+  "Description": "回線の負荷とつながりやすさをキーに表示します。",
+  "UUID": "com.auto3.netmonitor",
+  "Version": "1.2.0.0",
+  "SDKVersion": 2,
+  "Icon": "imgs/plugin",
+  "Category": "回線モニター",
+  "CategoryIcon": "imgs/icon",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": { "Version": "24" },
+  "Software": { "MinimumVersion": "7.1" },
+  "OS": [
+    { "Platform": "windows", "MinimumVersion": "10" },
+    { "Platform": "mac", "MinimumVersion": "13" }
+  ],
+  "Actions": [
+    { "UUID": "com.auto3.netmonitor.ping", "Name": "つながりやすさ", "Icon": "imgs/icon", "PropertyInspectorPath": "ui/target.html", "Tooltip": "状態と応答時間。押すと測定をやり直し",
+      "Controllers": ["Keypad"], "States": [{ "Image": "imgs/icon", "ShowTitle": false }] },
+    { "UUID": "com.auto3.netmonitor.load", "Name": "回線の負荷", "Icon": "imgs/icon", "Tooltip": "受信・送信の速度。押すと表示をリセット",
+      "Controllers": ["Keypad"], "States": [{ "Image": "imgs/icon", "ShowTitle": false }] }
+  ]
+}

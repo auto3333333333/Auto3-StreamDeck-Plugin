@@ -1,0 +1,34 @@
+<!DOCTYPE html><!-- 作成者: Auto3 -->
+<html lang="ja"><meta charset="utf-8">
+<style>body{font:12px sans-serif;color:#d8d8d8;margin:12px}label{display:block;margin:8px 0 4px}select,input{width:100%;box-sizing:border-box;padding:5px;background:#3d3d3d;color:#fff;border:1px solid #666}#msg{color:#f87171}</style>
+<label for="target">測定先</label>
+<select id="target"><option value="cloudflare">Cloudflare (1.1.1.1)</option><option value="google">Google (8.8.8.8)</option><option value="custom">カスタム</option></select>
+<div id="box" hidden><label for="ip">IPアドレス (IPv4) または IP:ポート番号</label><input id="ip" placeholder="例: 192.168.1.1 または 192.168.1.1:443"><p id="msg"></p></div>
+<script>
+const $ = (id) => document.getElementById(id);
+let ws, context;
+const valid = (v) => {
+  const m = v.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)(?::(\d+))?$/);
+  return !!m && m.slice(1, 5).every((n) => +n < 256) && (m[5] === undefined || (+m[5] > 0 && +m[5] < 65536));
+};
+function show() {
+  const custom = $('target').value === 'custom';
+  $('box').hidden = !custom;
+  $('msg').textContent = custom && $('ip').value && !valid($('ip').value.trim()) ? '入力の形式が正しくありません' : '';
+}
+function save() {
+  show();
+  if (ws?.readyState === 1) ws.send(JSON.stringify({ event: 'setSettings', context, payload: { target: $('target').value, ip: $('ip').value.trim() } }));
+}
+function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+  context = uuid;
+  const s = JSON.parse(actionInfo).payload.settings || {};
+  $('target').value = s.target === 1 || s.target === 'google' ? 'google' : s.target === 'custom' ? 'custom' : 'cloudflare';
+  $('ip').value = s.ip || '';
+  show();
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));
+}
+$('target').onchange = save;
+$('ip').onchange = save;
+</script></html>
